@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #e0f7fa; padding: 20px; color: #006064; }
+        h1 { color: #00838f; text-align: center; }
+        .box { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
+        .item { margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; font-weight: bold; }
+        input { width: 45px; height: 35px; text-align: center; font-size: 16px; border: 2px solid #b2ebf2; border-radius: 10px; }
+        button { background-color: #ffca28; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 20px; cursor: pointer; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+        #totalResult { font-size: 32px; text-align: center; margin-top: 20px; color: #ff6f00; background: #fff9c4; padding: 15px; border-radius: 15px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>💧 水の量はどれぐらい？</h1>
+        <div id="calculator">
+            <div class="item">お風呂(はい): <span><button onclick="chg('bath',-1)">-</button><input id="bath" type="number" value="0" min="0" max="50"><button onclick="chg('bath',1)">+</button></span></div>
+            <div class="item">トイレ(回): <span><button onclick="chg('toilet',-1)">-</button><input id="toilet" type="number" value="0" min="0" max="50"><button onclick="chg('toilet',1)">+</button></span></div>
+            <div class="item">シャワー: <span><input id="shM" type="number" value="0" min="0" max="59">分 <input id="shS" type="number" value="0" min="0" max="59">秒</span></div>
+            <div class="item">歯みがき(回): <span><button onclick="chg('teeth',-1)">-</button><input id="teeth" type="number" value="0" min="0" max="50"><button onclick="chg('teeth',1)">+</button></span></div>
+            <div class="item">水道（手あらい、顔あらいなど）: <span><input id="waM" type="number" value="0" min="0" max="59">分 <input id="waS" type="number" value="0" min="0" max="59">秒</span></div>
+            <div class="item">飲み水(コップ): <span><button onclick="chg('drink',-1)">-</button><input id="drink" type="number" value="0" min="0" max="50"><button onclick="chg('drink',1)">+</button></span></div>
+            <div class="item">せんたく(回): <span><button onclick="chg('laundry',-1)">-</button><input id="laundry" type="number" value="0" min="0" max="50"><button onclick="chg('laundry',1)">+</button></span></div>
+            
+            <button onclick="calc()" style="width: 100%; height: 60px; border-radius: 30px; font-size: 24px;">計算する！</button>
+            <div id="totalResult">合計：0.0 リットル</div>
+        </div>
+    </div>
+
+    <script>
+        function chg(id, val) {
+            let el = document.getElementById(id);
+            let n = parseInt(el.value) + val;
+            if (n >= 0 && n <= 50) el.value = n;
+        }
+        function calc() {
+            let total = (document.getElementById('bath').value * 200) +
+                        (document.getElementById('toilet').value * 7) +
+                        ((parseInt(document.getElementById('shM').value) * 12 + parseInt(document.getElementById('shS').value) * 0.2)) +
+                        (document.getElementById('teeth').value * 5) +
+                        ((parseInt(document.getElementById('waM').value) * 10 + parseInt(document.getElementById('waS').value) * 0.16)) +
+                        (document.getElementById('drink').value * 0.2) +
+                        (document.getElementById('laundry').value * 70);
+            document.getElementById('totalResult').innerText = "合計：" + total.toFixed(1) + " リットル";
+        }
+    </script>
+</body>
+</html>
